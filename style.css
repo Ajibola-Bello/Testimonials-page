@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@100..900&display=swap');
+
+:root {
+  /* Primary */
+  --crl-Purple-500: hsl(263, 55%, 52%);
+  --crl-Dark-blue: hsl(219, 29%, 14%);
+  --crl-Black: hsl(0, 0%, 7%);
+
+  /* Neutral */
+  --crl-White: hsl(0, 0%, 100%);
+  --crl-Grey-100: hsl(214, 17%, 92%);
+  --crl-Grey-400: hsl(224, 10%, 45%);
+
+  --ff: 13px;
+  --fw-500: 500;
+  --fw-600: 600;
+}
+
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Barlow Semi Condensed", sans-serif;
+  background: var(--crl-Grey-100);
+  min-height: 100vh;
+  padding: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* MOBILE FIRST */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 350px;
+}
+
+/* CARD BASE STYLE */
+.card {
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 15px 25px rgba(0,0,0,0.08);
+  line-height: 1.45;
+}
+
+/* PROFILE SECTION */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.profile img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+
+.profile h3 {
+  font-size: 15px;
+  font-weight: var(--fw-600);
+}
+
+.profile span {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+/* HEADLINES */
+.card h2 {
+  font-size: 18px;
+  margin: 15px 0;
+  font-weight: var(--fw-600);
+}
+
+/* CARD TEXT */
+.card p {
+  opacity: 0.9;
+  font-weight: var(--fw-500);
+}
+
+/* CARD COLOR STYLES */
+.daniel {
+  background: var(--crl-Purple-500);
+  color: var(--crl-White);
+}
+
+.jonathan {
+  background: var(--crl-Grey-400);
+  color: var(--crl-White);
+}
+
+.jeanette, .kira {
+  background: var(--crl-White);
+  color: var(--crl-Black);
+}
+
+.patrick {
+  background: var(--crl-Black);
+  color: var(--crl-White);
+}
+
+/* DESKTOP GRID */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1100px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .daniel {
+    grid-column: span 2;
+  }
+
+  .jonathan {
+    grid-column: span 1;
+  }
+
+  .jeanette {
+    grid-column: span 1;
+  }
+
+  .patrick {
+    grid-column: span 2;
+  }
+
+  .kira {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+  }
+}
